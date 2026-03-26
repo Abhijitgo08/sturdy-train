@@ -21,7 +21,7 @@ from ultralytics import YOLO
 import supervision as sv
 
 # Import calibration functions from the actual detection code
-from calib_and_track_ui import (
+from calib_and_track_ui_fixed import (
     run_tracking, setup_logger
 )
 

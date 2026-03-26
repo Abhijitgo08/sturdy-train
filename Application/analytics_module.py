@@ -17,7 +17,7 @@ import numpy as np
 import cv2
 
 # Import the modified analyzer
-from cv_intersection_performance_analysis import CVIntersectionAnalyzer
+from cv_intersection_performance_analysis_fixed import CVIntersectionAnalyzer
 
 
 class AnalyticsTab(ctk.CTkFrame):

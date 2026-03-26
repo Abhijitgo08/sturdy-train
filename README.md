@@ -1,81 +1,147 @@
-## Welcome to SimJam Computer Vision Analytics (Open-Source)
+# Margvedha Computer Vision Analytics 🚦
 
-<p align="left">
-  <img src="https://img.shields.io/github/contributors/RoadwayVR/SimJamComputerVision?style=for-the-badge">
-  <img src="https://img.shields.io/github/forks/RoadwayVR/SimJamComputerVision?style=for-the-badge">
-  <img src="https://img.shields.io/github/stars/RoadwayVR/SimJamComputerVision?style=for-the-badge">
-  <img src="https://img.shields.io/github/issues/RoadwayVR/SimJamComputerVision?style=for-the-badge">
-  <img src="https://img.shields.io/github/license/RoadwayVR/SimJamComputerVision?style=for-the-badge">
-  <a href="https://www.linkedin.com/in/ahmadmohammadi1441/">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge">
-  </a>
-</p>
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+[![Ultralytics YOLOv8](https://img.shields.io/badge/Ultralytics-YOLOv8-brightgreen.svg)](https://ultralytics.com)
 
-## Introduction
-Transportation planning and traffic operations studies increasingly rely on **video data** (CCTV, drone, roadside cameras, dashcams). However, extracting reliable mobility measures from video often requires repeated manual work and disconnected tools.
+## 🚀 Introduction
 
-**SimJam Computer Vision Analytics** is an open-source application that turns raw traffic video into planning-ready outputs. It supports:
+**Margvedha CV Analytics** is a **complete open-source traffic analysis pipeline** that converts raw video into actionable transportation metrics. Perfect for:
 
-1. **Traffic object detection** (cars, trucks, buses, bicycles, pedestrians, etc.)
-2. **Multi-object tracking** to keep consistent IDs over time
-3. **Mobility analytics** such as counts, trajectories, and speed estimation (when calibration is available)
-4. **Exportable outputs** (CSV summaries and structured results) to support planning studies and reporting
+| Use Case | Output |
+|----------|--------|
+| Turning Movement Counts | Volumes by lane/turn |
+| Speed Studies | Speed distributions, 85th percentile |
+| Safety Analysis | Vehicle trajectories, near-misses |
+| Signal Timing | Queue lengths, delays |
+| Microsimulation Calibration | Ground truth trajectories |
 
-Typical use cases:
-- Turning movement counts (TMC) and approach volumes
-- Speed estimation and speed distributions
-- Trajectory extraction for safety/near-miss analysis
-- Before/after studies (traffic calming, signal timing, policy changes)
-- Data preparation for microsimulation calibration/validation
+**Key Features**:
+- ✅ **YOLOv8 + ByteTrack** for robust detection/tracking
+- ✅ **Interactive calibration** (no manual homography math)
+- ✅ **Multi-lane support** (unlimited lanes per scene)
+- ✅ **Real-world coordinates** (meters, km/h)
+- ✅ **Minute-by-minute analytics** CSV export
+- ✅ **Level of Service (LOS)** calculation (HCM 2016)
 
-## Workflow Overview
-A practical workflow is:
+## 🎮 Quick Start (2 minutes)
 
-1) **Detect + track** road users using YOLO-based models  
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/00077e81-e551-42a0-808f-74382595231e"
-       alt="Detection + Tracking interface (SimJam Computer Vision)"
-       width="720">
-</p>
-<p align="center"><em>Step 1 — Detection + Tracking</em></p>
+```bash
+# 1. Clone & install deps
+git clone https://github.com/your-repo/margvedha-cv-analytics.git
+cd margvedha-cv-analytics/SimJamComputerVision/Application
+pip install -r requirements.txt
 
-2) **Export analytics** (counts / speeds / trajectories / summaries)
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/8a588cb9-e2b7-463b-986b-f9be19fdafe4"
-       alt="Analytics + Export interface (CSV summaries, counts, speeds)"
-       width="720">
-</p>
-<p align="center"><em>Step 2 — Analytics + Export</em></p>
+# 2. Run GUI
+python MargvedhaCVAnalytics_fixed.py
+```
 
-## Short Demo Video (Click to Play)
+**GUI Walkthrough**:
+1. **Detection Tab** → Select video → Calibrate → Define lanes → Track → Get CSVs
+2. **Analytics Tab** → Load CSVs → Export lane metrics + LOS
 
-<p align="center"><em>Short demo video - Click to Play</em></p>
-<p align="center">
-  <a href="https://youtu.be/ez3ZOUufBHY" target="_blank" rel="noopener noreferrer">
-    <img src="https://github.com/user-attachments/assets/6f54524c-8524-4ac8-adaa-4cf4ee3f8eb5"
-         alt="SimJam Computer Vision Analytics - Short Demo"
-         width="720">
-  </a>
-</p>
+## 📊 Outputs Generated
+
+```
+output_folder/
+├── vehicles-result.mp4 (tracked video)
+├── lanes.csv (lane polygons)
+├── vehicle_tracks_xy.csv (trajectories with img_x, img_y)
+├── lane_metrics.csv (minute-by-minute: volume, speed, LOS)
+├── cv_metrics.json (complete analysis)
+└── calib_screens/ (calibration images)
+```
+
+**Sample lane_metrics.csv**:
+```
+Minute,lane_id,n_vehicles,avg_speed_kmh,avg_delay_s,los
+1,1,5,32.4,8.5,C
+1,2,3,45.2,3.2,A
+2,1,7,28.9,12.1,D
+```
+
+## 🛠️ Installation (Production)
+
+### Method 1: GUI Auto-Install (Recommended)
+```
+python MargvedhaCVAnalytics_fixed.py
+```
+→ Click **🔧 Dependencies** → Auto-installs everything
+
+### Method 2: Manual
+```bash
+pip install ultralytics supervision==0.17.0 customtkinter opencv-python pandas pillow numpy torch torchvision
+```
+
+### Method 3: Development
+```bash
+pip install -r requirements.txt
+pip install -e .
+```
+
+## 🎯 Usage Examples
+
+### Example 1: Intersection Turning Movement Counts
+1. Load intersection CCTV (30fps MP4)
+2. Calibrate ROI + define 8 approach lanes
+3. Run detection (YOLOv8n + ByteTrack)
+4. Export `lane_metrics.csv` → Excel pivot table by turn type
+
+### Example 2: Speed Study
+1. Load dashcam video through work zone
+2. Calibrate using known distances
+3. Get `lane_metrics.csv` → 85th percentile speeds
+
+### Example 3: Safety (Conflict Analysis)
+1. Load drone footage of intersection
+2. Track all vehicles/pedestrians
+3. Export trajectories → PostGIS/SUMO import
+
+## 🔧 Customization
+
+### YOLO Models
+```
+yolov8n.pt (fastest)
+yolov8s.pt (balanced) 
+yolov8m.pt (accurate)
+yolov8l.pt (most accurate)
+```
+
+### GPU Acceleration
+Auto-detected (CUDA). Force CPU:
+```
+Detection Tab → Force CPU ✓
+```
+
+## 📈 Sample Results
+
+**Lane Metrics (LOS C/D typical urban)**:
+```
+Lane 1 (NB Left): Volume 420 veh/h, Speed 28 km/h, Delay 12s, LOS D
+Lane 2 (NB Thru): Volume 780 veh/h, Speed 42 km/h, Delay 5s, LOS B
+Lane 3 (SB Right): Volume 320 veh/h, Speed 35 km/h, Delay 8s, LOS C
+```
+
+## 🎓 Technical Details
+
+**Pipeline**:
+```
+Video → YOLOv8 Detection → ByteTrack → Calibration → Real-world XY → Lane Assignment → HCM Metrics
+```
+
+**Delay Calculation** (HCM 2016):
+```
+Control Delay = Actual Time - Free Flow Time
+Stopped Delay = Time(speed < 1.8 km/h)
+LOS = f(delay)
+```
+
+**Lane Assignment**: Point-in-polygon (ray casting)
 
 
-## Getting Started (Video Tutorial)
+## 📄 License
+MIT License - see [LICENSE](LICENSE)
 
-The easiest way to get started is to follow the step-by-step video tutorial:
+YOLOv8 AGPL-3.0 compliance maintained.
+🚦
 
-🎥 **Getting Started Tutorial (Click to Play)**  
-<p align="center">
-  <a href="https://youtu.be/By7EyE-WsxI" target="_blank" rel="noopener noreferrer">
-    <img src="https://github.com/user-attachments/assets/14896b21-8088-4302-8845-f95d2fc83ea1"
-         alt="SimJam Computer Vision Analytics - Getting Started Tutorial"
-         width="720">
-  </a>
-</p>
-
-## Requirement 
-Python version 3.12 and higher
-
-Visual Studio code
-
-## License
-This project is licensed under the MIT License. It uses Ultralytics YOLO which is licensed under AGPL-3.0. This project is distributed as open-source in compliance with that license.

@@ -1,6 +1,7 @@
 """
 Traffic Analysis Application - Main GUI
-Modern interface for vehicle detection and intersection performance analytics
+Modern interface for vehicle detection and intersection performance analytics - Margvedha Edition
+Lighter UI theme with blue/emerald colors
 """
 
 import os
@@ -22,11 +23,11 @@ class TrafficAnalysisApp(ctk.CTk):
         super().__init__()
         
         # Configure window
-        self.title("SimJamComputerVisionAnalytics")
+        self.title("Margvedha CV Analytics")
         self.geometry("1200x800")
         
-        # Set theme
-        ctk.set_appearance_mode("dark")
+        # Set lighter theme
+        ctk.set_appearance_mode("light")
         ctk.set_default_color_theme("blue")
         
         # Configure grid
@@ -97,7 +98,7 @@ class TrafficAnalysisApp(ctk.CTk):
         # Title
         title_label = ctk.CTkLabel(
             left_container,
-            text="SimJam ComputerVision Analytics",
+            text="Margvedha CV Analytics",
             font=ctk.CTkFont(size=28, weight="bold")
         )
         title_label.pack(side="left")
@@ -132,7 +133,7 @@ class TrafficAnalysisApp(ctk.CTk):
         
         self.status_label = ctk.CTkLabel(
             self.status_frame,
-            text="Ready",
+            text="Ready - Margvedha CV Analytics",
             font=ctk.CTkFont(size=11)
         )
         self.status_label.pack(side="left", padx=20, pady=5)
@@ -143,59 +144,48 @@ class TrafficAnalysisApp(ctk.CTk):
         self.update_idletasks()
         
     def show_about(self):
-        """Show About dialog"""
-        about_window = ctk.CTkToplevel(self)  # Changed from self.root to self
-        about_window.title("About")
-        about_window.geometry("350x220")
+        """Show About dialog - Updated for Margvedha"""
+        about_window = ctk.CTkToplevel(self)
+        about_window.title("About Margvedha")
+        about_window.geometry("380x260")
         about_window.resizable(False, False)
         
         # Center the window
-        about_window.transient(self)  # Changed from self.root to self
+        about_window.transient(self)
         about_window.grab_set()
         
-        # Content frame with tighter padding
+        # Content frame
         content_frame = ctk.CTkFrame(about_window, fg_color="transparent")
         content_frame.pack(fill="both", expand=True, padx=25, pady=20)
         
         # Title
-        title = ctk.CTkLabel(content_frame, text="About", 
-                            font=ctk.CTkFont(size=18, weight="bold"))
+        title = ctk.CTkLabel(content_frame, text="Margvedha CV Analytics", 
+                            font=ctk.CTkFont(size=20, weight="bold"))
         title.pack(pady=(0, 12))
         
-        # Developed by
-        dev_label = ctk.CTkLabel(content_frame, text="Developed by RoadwayVR", 
-                                font=ctk.CTkFont(size=13, weight="bold"),
-                                text_color="lightblue")
-        dev_label.pack(pady=(0, 10))
-        
-        # Application info
-        app_label = ctk.CTkLabel(content_frame, text="Application:", 
-                                font=ctk.CTkFont(size=10),
-                                text_color="gray60")
-        app_label.pack(pady=(0, 2))
-        
-        app_name = ctk.CTkLabel(content_frame, text="SimJamCV Analytics", 
-                            font=ctk.CTkFont(size=12, weight="bold"))
-        app_name.pack(pady=(0, 8))
+        # Subtitle
+        subtitle = ctk.CTkLabel(content_frame, text="Advanced Traffic Analysis Tool", 
+                               font=ctk.CTkFont(size=14))
+        subtitle.pack(pady=(0, 15))
         
         # Version
-        version_label = ctk.CTkLabel(content_frame, text="Version: 1.0", 
-                                    font=ctk.CTkFont(size=11))
-        version_label.pack(pady=(0, 8))
+        version_label = ctk.CTkLabel(content_frame, text="Version: 2.0 - Margvedha Edition", 
+                                    font=ctk.CTkFont(size=12))
+        version_label.pack(pady=(0, 15))
         
         # Description
         desc_label = ctk.CTkLabel(content_frame, 
-                                text="Traffic analysis tool for\nvehicle detection and analytics",
-                                font=ctk.CTkFont(size=10),
-                                text_color="gray60",
+                                text="AI-powered vehicle detection,\ntracking & performance analytics\nfor transportation professionals",
+                                font=ctk.CTkFont(size=11),
+                                text_color="gray70",
                                 justify="center")
-        desc_label.pack(pady=(0, 12))
+        desc_label.pack(pady=(0, 20))
         
         # Close button
         close_btn = ctk.CTkButton(content_frame, text="Close", 
-                                command=about_window.destroy, width=100, height=28)
+                                command=about_window.destroy, width=120, height=32)
         close_btn.pack()
-    
+
     def show_dependencies(self):
         """Show dependency manager dialog"""
         deps_window = ctk.CTkToplevel(self)
@@ -217,7 +207,7 @@ class TrafficAnalysisApp(ctk.CTk):
         # Title
         title = ctk.CTkLabel(
             content,
-            text="📦 Package Dependencies",
+            text="📦 Margvedha Package Dependencies",
             font=ctk.CTkFont(size=20, weight="bold")
         )
         title.pack(pady=(10, 5))
@@ -310,8 +300,7 @@ class TrafficAnalysisApp(ctk.CTk):
                 if fail_count == 0:
                     messagebox.showinfo(
                         "Success",
-                        "All dependencies installed successfully!\n\n"
-                        "You can now use all features of the application.",
+                        "All dependencies installed successfully!\n\nYou can now use all features of Margvedha.",
                         parent=deps_window
                     )
             
@@ -356,7 +345,7 @@ class TrafficAnalysisApp(ctk.CTk):
 def main():
     """Main entry point"""
     # Check dependencies first
-    print("Checking dependencies...")
+    print("Checking dependencies for Margvedha...")
     dep_manager = DependencyManager()
     installed, missing = dep_manager.check_dependencies()
     
@@ -365,8 +354,7 @@ def main():
         print(f"Missing packages: {', '.join([p.split('>=')[0] for p in missing])}")
         print("\nThe application will start, but some features may not work.")
         print("Please click the 'Dependencies' button in the app to install them.")
-        print("\nPress Enter to continue...")
-        input()
+        input("Press Enter to continue...")
     else:
         print("✓ All dependencies installed!")
     
@@ -377,3 +365,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
